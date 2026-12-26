@@ -1,0 +1,28 @@
+name: Compilar Marcelo World
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Instalar devkitPro
+        uses: devkitPro/setup-devkitpro@v1
+        with:
+          update: true
+          install: nds-dev
+
+      - name: Compilar jogo
+        run: |
+          make
+
+      - name: Guardar arquivo NDS
+        uses: actions/upload-artifact@v4
+        with:
+          name: MarceloWorld-DSi
+          path: "**/*.nds"
