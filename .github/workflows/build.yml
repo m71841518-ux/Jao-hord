@@ -9,7 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: skylyrac/blocksds:latest
+      image: skylyrac/blocksds:slim-latest
 
     steps:
       - name: Baixar projeto
