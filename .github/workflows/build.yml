@@ -1,3 +1,4 @@
+
 name: Compilar Marcelo World
 
 on:
@@ -7,14 +8,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: devkitpro/devkitarm
+    container: devkitpro/devkitarm:latest
+
     steps:
       - name: Baixar projeto
         uses: actions/checkout@v4
 
-      - name: Compilar
+      - name: Instalar bibliotecas do Nintendo DS
         run: |
-        
+          dkp-pacman -Sy --noconfirm nds-dev
+
+      - name: Compilar jogo
+        run: |
           make
 
       - name: Salvar jogo
@@ -22,3 +27,4 @@ jobs:
         with:
           name: MarceloWorld-DSi
           path: "**/*.nds"
+          if-no-files-found: error
